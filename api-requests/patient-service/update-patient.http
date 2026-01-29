@@ -1,0 +1,13 @@
+### PUT request to UPDATE PATIENT
+PUT http://localhost:4000/patients/877d41f0-ac30-40ac-a70e-87ee06786089
+Content-Type: application/json
+
+{
+  "name": "Harsh",
+  "email": "hs804506@gmail.com",
+  "address": "Bangalore, INDIA",
+  "dateOfBirth": "2001-01-19",
+  "registeredDate": "2026-01-27"
+}
+
+###
