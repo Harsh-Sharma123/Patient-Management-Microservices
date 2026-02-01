@@ -1,0 +1,1 @@
+docker run -d --name billing-service --network internal -p 4001:4001 -p 9001:9001 billing-service:01

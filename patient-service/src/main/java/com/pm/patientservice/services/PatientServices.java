@@ -5,6 +5,7 @@ import com.pm.patientservice.dto.PatientResponseDTO;
 import com.pm.patientservice.entities.Patient;
 import com.pm.patientservice.exceptions.PatientAlreadyExists;
 import com.pm.patientservice.exceptions.PatientNotFoundException;
+import com.pm.patientservice.grpc.BillingServiceGrpcClient;
 import com.pm.patientservice.mapper.PatientMapper;
 import com.pm.patientservice.repository.PatientRepository;
 import org.springframework.stereotype.Service;
@@ -17,9 +18,11 @@ import java.util.UUID;
 public class PatientServices {
 
     private PatientRepository patientRepository;
+    private BillingServiceGrpcClient billingServiceGrpcClient;
 
-    public PatientServices(PatientRepository patientRepository){
+    public PatientServices(PatientRepository patientRepository, BillingServiceGrpcClient billingServiceGrpcClient){
         this.patientRepository = patientRepository;
+        this.billingServiceGrpcClient = billingServiceGrpcClient;
     }
 
     public List<PatientResponseDTO> getAllPatients(){
@@ -34,6 +37,8 @@ public class PatientServices {
         }
         Patient response = patientRepository.save(patient);
         PatientResponseDTO responseDTO = PatientMapper.patientToDTO(patient);
+
+        billingServiceGrpcClient.createBillingAccount(responseDTO.getId(), responseDTO.getName(), responseDTO.getEmail());
         return responseDTO;
     }
 

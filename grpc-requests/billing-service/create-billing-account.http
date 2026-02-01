@@ -1,0 +1,10 @@
+### GRPC Request to CREATE ACCOUNT
+
+GRPC http://localhost:9001/BillingService/CreateBillingAccount
+Content-Type: application/json
+
+{
+  "patientId": "123",
+  "name": "Harsh Sharma",
+  "email": "hs804506@gmail.com"
+}
