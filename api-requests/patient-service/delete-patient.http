@@ -1,4 +1,4 @@
 ### DELETE request to DELETE PATIENT
-DELETE http://localhost:4000/patients/fd6334a6-79a0-4c19-bb19-fd6cd525fe60
+DELETE http://localhost:4000/patients/9f91ad16-e52e-4da0-85d2-8c46742b9198
 
 ###
